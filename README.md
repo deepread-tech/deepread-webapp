@@ -1,6 +1,6 @@
 # DeepRead Web App
 
-A deployable web UI for [DeepRead](https://www.deepread.tech) — AI-native document processing with 97%+ accuracy.
+A deployable web UI for [DeepRead](https://www.deepread.tech) — AI-native document processing: two engines, Extract and Deep Extract, measured against other vendors on [deepread.tech/benchmarks](https://www.deepread.tech/benchmarks).
 
 ## Deploy on Railway
 
@@ -10,20 +10,25 @@ After deploying, set `DEEPREAD_API_KEY` as an environment variable. Get a free k
 
 ## What DeepRead Does
 
-DeepRead is a complete document AI platform with four capabilities, one API:
+DeepRead is a document AI platform with one API key:
 
-- **OCR & Structured Extraction** — Extract text or typed JSON fields from PDFs and images with confidence scoring and human-in-the-loop flags
-- **PDF Form Filling** — Fill blank PDF forms with AI vision (works on scanned, non-editable forms — no AcroForm required)
-- **PII Redaction** — Detect and redact 14 types of PII (names, SSNs, credit cards, medical records, etc.) with irreversible black bars, built for HIPAA/GDPR redaction workflows
-- **Bring Your Own Key (BYOK)** — Connect your own OpenAI, Google, or OpenRouter API key — pay zero DeepRead LLM costs, page quota skipped entirely
+- **OCR & Structured Extraction** — Extract Markdown text or typed JSON fields from PDFs and images. Each field carries a review flag (`needs_review`) and the reason, so you know exactly which values to check. Two engines: Extract ($15 per 1,000 pages) and Deep Extract ($35), chosen with `pipeline=extract` or `pipeline=deep-extract`
+- **PDF Form Filling** (Enterprise plans) — Fill blank PDF forms with AI vision (works on scanned, non-editable forms — no AcroForm required)
+- **PII Redaction** (Enterprise plans) — Detect and redact 14 types of PII (names, SSNs, credit cards, medical records, etc.) with irreversible black bars, built for HIPAA/GDPR redaction workflows
+- **Human review** — name a reviewer with `reviewer_email` and DeepRead runs the review: they get a link, correct values, and your webhook receives the result
+
+Enterprise plans also include searchable PDF, incognito processing, retention controls and bring-your-own LLM key.
 
 ## What This Web App Does
 
-Three modes via simple drag-and-drop UI:
+Four modes via simple drag-and-drop UI:
 
 - **OCR Extract** — Upload PDF/image, get extracted text
-- **Structured JSON** — Define a schema, get typed fields with confidence scores
-- **PII Redact** — Remove 14 PII types with irreversible black bars
+- **Structured JSON** — Define a schema, get typed fields with review flags
+- **Form Fill** — Upload a blank form and the values to fill (Enterprise plans; other plans get a `402`)
+- **PII Redact** — Remove 14 PII types with irreversible black bars (Enterprise plans; other plans get a `402`)
+
+A free key covers OCR Extract and Structured JSON (2,000 pages a month, 50 pages per document).
 
 ## Local Development
 
